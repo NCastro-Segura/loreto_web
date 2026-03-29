@@ -1,0 +1,24 @@
+{
+  "about": {
+    "paragraphs": [
+      "I am a marine biologist with a deep passion for understanding the intricate relationships between organisms and their aquatic environments. My research spans multiple scales — from the molecular machinery within individual cells to the ecosystem-level dynamics that shape ocean biodiversity.",
+      "My work integrates field observations, laboratory experiments, and computational modelling to unravel the physiological and ecological responses of marine organisms to environmental change. I am particularly interested in how species adapt — or fail to adapt — to shifting ocean conditions driven by climate change.",
+      "I am committed to translating scientific findings into actionable insights for conservation and sustainable ocean management, working closely with policy-makers, fishing communities, and international research networks.",
+      "When I am not in the lab or at sea, I enjoy communicating science to broader audiences and mentoring the next generation of marine scientists."
+    ],
+    "image": null
+  },
+  "research": [
+    {
+      "title": "Marine Biodiversity & Ecosystem Dynamics",
+      "image": null,
+      "imageAlt": "",
+      "imageCaption": "",
+      "imageCredits": "",
+      "body": [
+        "Placeholder — describe your research on marine biodiversity here. What ecosystems do you study? What key questions are you trying to answer?",
+        "Edit this section in <code>content.json</code> under the <code>research</code> array. You can add as many sections as you like, each optionally with an image from the <code>img/</code> folder."
+      ]
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "theme": "theme-ocean",
+  "background": "bg-bioluminescence",
+  "glassEffect": "glass-css",
+  "cardOpacity": 0.12,
+  "showPublicationStats": false,
+  "publicationsPerPage": 12
+}

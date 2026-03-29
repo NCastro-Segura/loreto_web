@@ -1,0 +1,1285 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Dr. María Loreto Mardones - Marine Biologist specializing in marine biodiversity and ocean ecosystem dynamics">
+    <meta name="keywords" content="marine biology, ocean ecology, biodiversity, marine science, biophysics">
+    <meta name="author" content="Dr. María Loreto Mardones">
+    <title>Dr. María Loreto Mardones - Marine Biologist</title>
+    <style>
+        /* ── CSS variables ─────────────────────────────────── */
+        :root {
+            --card-opacity: 0.12;
+            --accent: #20c997;
+            --accent-2: #17a589;
+            --accent-light: #63e6be;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ── Theme classes ──────────────────────────────────── */
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            color: white;
+            overflow-x: hidden;
+            height: 100vh;
+        }
+
+        body.theme-ocean {
+            background: radial-gradient(ellipse at 50% 0%, #062a3a 0%, #021218 100%);
+        }
+        body.theme-dark { background: #000; }
+
+        /* ── Marine background canvases ─────────────────────── */
+        #marine-bg {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        /* ── Liquid glass card system ───────────────────────── */
+        .content-card {
+            border-radius: 12px;
+            position: relative;
+        }
+
+        .content-card.glass-css,
+        .content-card.glass-svg {
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+        }
+
+        .content-card.glass-css::before,
+        .content-card.glass-svg::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: rgba(255, 255, 255, var(--card-opacity));
+            backdrop-filter: blur(18px) saturate(160%);
+            -webkit-backdrop-filter: blur(18px) saturate(160%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content-card.glass-css::after,
+        .content-card.glass-svg::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            border-radius: inherit;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, transparent 50%);
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        .content-card.glass-css > *,
+        .content-card.glass-svg > * {
+            position: relative;
+            z-index: 1;
+        }
+
+        .content-card.glass-svg::before {
+            filter: url(#glass-distortion);
+        }
+
+        /* ── Header ─────────────────────────────────────────── */
+        .header {
+            background: rgba(4, 22, 32, 0.9);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(32, 201, 151, 0.2);
+            padding: 1rem 0;
+            position: relative;
+            z-index: 100;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+
+        .tabs {
+            display: flex;
+            justify-content: center;
+            gap: 0;
+            border-bottom: 2px solid rgba(255, 255, 255, 0.1);
+            flex-wrap: wrap;
+        }
+
+        .tab {
+            background: transparent;
+            color: rgba(255, 255, 255, 0.7);
+            border: none;
+            padding: 1rem 2rem;
+            cursor: pointer;
+            transition: all 0.3s;
+            border-bottom: 3px solid transparent;
+            font-size: 1rem;
+        }
+
+        .tab:hover {
+            color: white;
+            background: rgba(32, 201, 151, 0.08);
+        }
+
+        .tab.active {
+            color: var(--accent);
+            border-bottom-color: var(--accent);
+            background: rgba(32, 201, 151, 0.1);
+        }
+
+        /* ── Content area ───────────────────────────────────── */
+        .content-area {
+            height: calc(100vh - 200px);
+            overflow-y: auto;
+            padding: 2rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab-content {
+            display: none;
+            max-width: 1200px;
+            margin: 0 auto;
+            animation: fadeIn 0.3s ease-in-out;
+            position: relative;
+            z-index: 1;
+        }
+
+        .tab-content.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+
+        /* ── Home ───────────────────────────────────────────── */
+        .home-content {
+            text-align: center;
+            padding: 3rem 0;
+        }
+
+        .home-content h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .home-content p {
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+            opacity: 0.8;
+        }
+
+        /* ── Stats ──────────────────────────────────────────── */
+        .stats {
+            display: flex;
+            justify-content: center;
+            gap: 3rem;
+            margin-top: 3rem;
+            flex-wrap: wrap;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 1.5rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 10px;
+            border: 1px solid rgba(32, 201, 151, 0.2);
+            min-width: 150px;
+        }
+
+        .stat-number {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+
+        /* ── About ──────────────────────────────────────────── */
+        .about-content {
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 3rem;
+            align-items: start;
+            padding: 2rem 0;
+        }
+
+        .profile-placeholder {
+            width: 250px;
+            height: 250px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid var(--accent);
+            margin: 0 auto;
+            font-size: 0.9rem;
+            opacity: 0.7;
+        }
+
+        .about-text { font-size: 1.1rem; line-height: 1.6; }
+        .about-text p { margin-bottom: 1.5rem; }
+
+        /* ── Research sections ──────────────────────────────── */
+        .research-content { padding: 2rem 0; }
+
+        #research .research-sections {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .research-section { padding: 2rem; }
+
+        .section-inner { display: grid; gap: 2rem; align-items: start; }
+        .section-inner.image-left  { grid-template-columns: 1fr 1.6fr; }
+        .section-inner.image-right { grid-template-columns: 1.6fr 1fr; direction: rtl; }
+        .section-inner.image-right > * { direction: ltr; }
+
+        .section-figure { margin: 0; }
+        .section-figure img { width: 100%; border-radius: 8px; display: block; }
+
+        .section-figure figcaption {
+            margin-top: 0.6rem;
+            padding-top: 0.5rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            display: flex;
+            flex-direction: column;
+            gap: 0.2rem;
+        }
+
+        .fig-caption  { font-size: 0.85rem; opacity: 0.8; line-height: 1.4; }
+        .fig-credits  { font-size: 0.75rem; opacity: 0.5; font-style: italic; }
+
+        .section-text h2 { color: var(--accent); margin-bottom: 1rem; font-size: 1.4rem; }
+        .section-text p  { opacity: 0.85; line-height: 1.7; margin-bottom: 0.8rem; }
+        .section-text p:last-child { margin-bottom: 0; }
+        .section-text--full { width: 100%; }
+
+        /* ── Publications ───────────────────────────────────── */
+        .publications-content { padding: 2rem 0; }
+
+        .featured-articles {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .article-card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(32, 201, 151, 0.15);
+            transition: transform 0.3s, border-color 0.3s;
+        }
+
+        .article-card:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .article-card h3 { color: var(--accent); margin-bottom: 1rem; font-size: 1.1rem; }
+        .article-card p  { line-height: 1.6; margin-bottom: 0.5rem; }
+
+        .article-link {
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: bold;
+        }
+        .article-link:hover { text-decoration: underline; }
+
+        .loading-state {
+            animation: pulse 2s infinite;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.5; } }
+
+        /* ── Pagination ─────────────────────────────────────── */
+        #pagination-controls { text-align: center; margin-top: 3rem; padding: 2rem 0; }
+        .pagination-info { opacity: 0.8; margin-bottom: 1rem; }
+
+        .pagination-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+            align-items: center;
+        }
+
+        .page-btn {
+            padding: 0.75rem 1.5rem;
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            font-size: 0.9rem;
+        }
+        .page-btn:hover:not(.active) { transform: translateY(-2px); }
+        .page-btn.active { background: var(--accent-2); cursor: default; }
+        .page-ellipsis { padding: 0.75rem; color: rgba(255, 255, 255, 0.5); }
+
+        /* ── Contact ────────────────────────────────────────── */
+        .contact-content { max-width: 800px; margin: 0 auto; padding: 2rem 0; }
+
+        .contact-form {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 2rem;
+            border-radius: 10px;
+            border: 1px solid rgba(32, 201, 151, 0.2);
+            margin-bottom: 3rem;
+        }
+
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; color: var(--accent); }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 0.75rem;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            border-radius: 5px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus { outline: none; border-color: var(--accent); }
+
+        .btn {
+            background: linear-gradient(135deg, var(--accent), var(--accent-2));
+            color: white;
+            padding: 0.75rem 2rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: transform 0.3s;
+            font-size: 1rem;
+        }
+        .btn:hover { transform: translateY(-2px); }
+
+        /* ── Section title ──────────────────────────────────── */
+        .section-title {
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+            text-align: center;
+            color: var(--accent);
+        }
+
+        /* ── Footer ─────────────────────────────────────────── */
+        .global-footer {
+            position: fixed;
+            bottom: 0; left: 0; right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            padding: 1rem 2rem;
+            background: rgba(4, 22, 32, 0.85);
+            backdrop-filter: blur(15px);
+            border-top: 1px solid rgba(32, 201, 151, 0.2);
+            z-index: 100;
+            flex-wrap: wrap;
+        }
+
+        .footer-link {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: rgba(32, 201, 151, 0.1);
+            border: 1px solid rgba(32, 201, 151, 0.3);
+            border-radius: 25px;
+            color: var(--accent);
+            text-decoration: none;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .footer-link:hover { background: rgba(32, 201, 151, 0.2); border-color: var(--accent); transform: translateY(-2px); }
+        .footer-link svg { width: 18px; height: 18px; }
+
+        /* ── Publication stats charts ────────────────────────── */
+        .stats-charts-row { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
+        .stats-chart-wrap { position: relative; min-height: 220px; }
+
+        /* ── Responsive ─────────────────────────────────────── */
+        @media (max-width: 768px) {
+            .about-content            { grid-template-columns: 1fr; }
+            .home-content h1          { font-size: 2rem; }
+            .tab                      { padding: 0.75rem 1rem; font-size: 0.9rem; }
+            .featured-articles        { grid-template-columns: 1fr; }
+            .stats-charts-row         { grid-template-columns: 1fr; }
+            .section-inner.image-left,
+            .section-inner.image-right { grid-template-columns: 1fr; direction: ltr; }
+            .section-inner.image-right .section-figure { order: -1; }
+        }
+    </style>
+</head>
+<body class="theme-ocean">
+    <!-- SVG filter for glass-svg distortion effect -->
+    <svg style="display:none" aria-hidden="true">
+        <defs>
+            <filter id="glass-distortion" x="-10%" y="-10%" width="120%" height="120%">
+                <feTurbulence type="fractalNoise" baseFrequency="0.65" numOctaves="3" stitchTiles="stitch" result="noise"/>
+                <feDisplacementMap in="SourceGraphic" in2="noise" scale="8" xChannelSelector="R" yChannelSelector="G"/>
+            </filter>
+        </defs>
+    </svg>
+
+    <!-- Marine biology animated background canvas -->
+    <canvas id="marine-bg"></canvas>
+
+    <header class="header">
+        <div class="header-content">
+            <div class="logo">Dr. María Loreto Mardones — Marine Biologist</div>
+            <nav class="tabs">
+                <button class="tab active" data-tab="home">Home</button>
+                <button class="tab" data-tab="about">About</button>
+                <button class="tab" data-tab="research">Research</button>
+                <button class="tab" data-tab="publications">Publications</button>
+                <button class="tab" data-tab="contact">Contact</button>
+            </nav>
+        </div>
+    </header>
+
+    <div class="global-footer">
+        <!-- TODO: Replace href with Dr. Mardones' actual ORCID -->
+        <a href="https://orcid.org/0000-0000-0000-0000" class="footer-link" title="ORCID Profile" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0C5.372 0 0 5.372 0 12s5.372 12 12 12 12-5.372 12-12S18.628 0 12 0zM7.369 4.378c.525 0 .947.431.947.947 0 .525-.422.947-.947.947-.525 0-.946-.422-.946-.947 0-.516.421-.947.946-.947zm-.722 3.038h1.444v10.041H6.647V7.416zm3.562 0h3.9c3.712 0 5.344 2.653 5.344 5.025 0 2.578-2.016 5.016-5.325 5.016h-3.919V7.416zm1.444 1.303v7.444h2.297c2.359 0 3.588-1.444 3.588-3.722 0-2.016-1.091-3.722-3.847-3.722h-2.038z"/>
+            </svg>
+            ORCID
+        </a>
+        <!-- TODO: Replace with Dr. Mardones' GitHub if available -->
+        <a href="#" class="footer-link" title="GitHub Profile" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12 0c-6.626 0-12 5.373-12 12 0 5.302 3.438 9.8 8.207 11.387.599.111.793-.261.793-.577v-2.234c-3.338.726-4.033-1.416-4.033-1.416-.546-1.387-1.333-1.756-1.333-1.756-1.089-.745.083-.729.083-.729 1.205.084 1.839 1.237 1.839 1.237 1.07 1.834 2.807 1.304 3.492.997.107-.775.418-1.305.762-1.604-2.665-.305-5.467-1.334-5.467-5.931 0-1.311.469-2.381 1.236-3.221-.124-.303-.535-1.524.117-3.176 0 0 1.008-.322 3.301 1.23.957-.266 1.983-.399 3.003-.404 1.02.005 2.047.138 3.006.404 2.291-1.552 3.297-1.23 3.297-1.23.653 1.653.242 2.874.118 3.176.77.84 1.235 1.911 1.235 3.221 0 4.609-2.807 5.624-5.479 5.921.43.372.823 1.102.823 2.222v3.293c0 .319.192.694.801.576 4.765-1.589 8.199-6.086 8.199-11.386 0-6.627-5.373-12-12-12z"/>
+            </svg>
+            GitHub
+        </a>
+        <!-- TODO: Replace with path to Dr. Mardones' CV -->
+        <a href="cv.pdf" class="footer-link" title="Download CV" target="_blank">
+            <svg viewBox="0 0 24 24" fill="currentColor">
+                <path d="M14,2H6A2,2 0 0,0 4,4V20A2,2 0 0,0 6,22H18A2,2 0 0,0 20,20V8L14,2M18,20H6V4H13V9H18V20Z"/>
+            </svg>
+            Download CV
+        </a>
+    </div>
+
+    <main class="content-area">
+        <div id="home" class="tab-content active">
+            <div class="home-content content-card glass-css">
+                <h1>Dr. María Loreto Mardones</h1>
+                <p>Marine Biologist</p>
+                <p><!-- TODO: Replace with actual institution --></p>
+                <p>Exploring the ocean's biodiversity, physiology, and responses to a changing world</p>
+            </div>
+        </div>
+
+        <div id="about" class="tab-content">
+            <div class="content-card glass-css" style="padding: 2rem;">
+                <h2 class="section-title">About Me</h2>
+                <div class="about-content">
+                    <div>
+                        <div class="profile-placeholder">
+                            <span>Profile Photo</span>
+                        </div>
+                    </div>
+                    <div class="about-text">
+                        <p>Marine biologist specializing in ocean biodiversity and ecosystem dynamics. Edit this section via <code>content.json</code>.</p>
+                    </div>
+                </div>
+            </div>
+            <div id="pub-stats-container" style="display:none; margin-top:2rem;">
+                <div class="content-card glass-css" style="padding:2rem;">
+                    <h3 style="color:var(--accent); margin-bottom:1.5rem; font-size:1.2rem;">Publication Statistics</h3>
+                    <div class="stats-charts-row">
+                        <div class="stats-chart-wrap"><canvas id="chart-pubs-year"></canvas></div>
+                        <div class="stats-chart-wrap"><canvas id="chart-citations-year"></canvas></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="research" class="tab-content">
+            <div class="content-card glass-css" style="padding:2.5rem;text-align:center;">
+                <h2 style="color:var(--accent);margin-bottom:1rem;">Research</h2>
+                <p style="opacity:0.7;">Research sections coming soon — edit <code>content.json</code> to populate this page.</p>
+            </div>
+        </div>
+
+        <div id="publications" class="tab-content">
+            <div class="content-card glass-css" style="padding: 2rem;">
+                <h2 class="section-title">Publications</h2>
+
+                <div style="text-align:center; margin-bottom:2.5rem;">
+                    <p style="opacity:0.8; margin-bottom:1rem;">View the full list of publications on SciXplorer:</p>
+                    <a href="https://scixplorer.org/search?d=biophysical&fq=%7B%21type%3Daqp+v%3D%24fq_author%7D&fq_author=(author_facet_hier%3A%221%5C%2FMardones%2C+M%5C%2FMardones%2C+Mar%C3%ADa%22+OR+author_facet_hier%3A%221%5C%2FMardones%2C+M%5C%2FMardones%2C+Maria+Loreto%22+OR+author_facet_hier%3A%221%5C%2FMardones%2C+M%5C%2FMardones%2C+M++L%22+OR+author_facet_hier%3A%221%5C%2FMardones%2C+M%5C%2FMardones%2C+M++Loreto%22+OR+author_facet_hier%3A%221%5C%2FMardones%2C+M%5C%2FMardones%2C+ML%22)&q=author%3A%22Mardones%22&sort=date+desc"
+                       class="btn" target="_blank" style="display:inline-block;text-decoration:none;">View All on SciXplorer</a>
+                </div>
+
+                <div class="stats" style="margin-bottom:3rem;">
+                    <div class="stat-item">
+                        <div class="stat-number" id="pub-count">0</div>
+                        <div>Total Publications</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="citation-count">0</div>
+                        <div>Citations</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-number" id="h-index">0</div>
+                        <div>h-index</div>
+                    </div>
+                </div>
+
+                <div class="research-content">
+                    <div id="publications-loading" class="loading-state">
+                        <div style="color:var(--accent); font-size:1.2rem;">Loading publications from SciXplorer…</div>
+                        <div style="opacity:0.7; margin-top:0.5rem;">Fetching data for Dr. María Loreto Mardones</div>
+                    </div>
+                    <div id="publications-container" class="featured-articles" style="display:none;"></div>
+                    <div id="pagination-controls"></div>
+                    <div style="text-align:center; margin-top:3rem;">
+                        <p style="opacity:0.8; margin-bottom:1rem;">Publications retrieved automatically from SciXplorer / ADS</p>
+                        <a href="https://scixplorer.org/search?d=biophysical&q=author%3A%22Mardones%22&sort=date+desc"
+                           class="btn" target="_blank" style="display:inline-block;text-decoration:none;">View on SciXplorer</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="contact" class="tab-content">
+            <h2 class="section-title">Contact Me</h2>
+            <div class="contact-content">
+                <form class="contact-form content-card glass-css" id="contactForm" data-netlify="true" name="contact">
+                    <input type="hidden" name="form-name" value="contact">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" rows="6" required placeholder="Your message here…"></textarea>
+                    </div>
+                    <div id="form-error" style="display:none;color:#ff6b6b;margin-bottom:1rem;font-size:0.9rem;">
+                        Something went wrong. Please try again or email me directly.
+                    </div>
+                    <button type="submit" class="btn">Send Message</button>
+                </form>
+                <div id="form-success" style="display:none;text-align:center;padding:2rem;">
+                    <h3 style="color:var(--accent);margin-bottom:0.75rem;">Message sent!</h3>
+                    <p style="opacity:0.8;">Thanks for reaching out — I'll get back to you soon.</p>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        // ── Site config & content loader ─────────────────────────────
+        const DEFAULTS = {
+            config: {
+                theme: 'theme-ocean',
+                background: 'bg-bioluminescence',
+                glassEffect: 'glass-css',
+                cardOpacity: 0.12,
+                showPublicationStats: false,
+                publicationsPerPage: 12
+            },
+            content: {
+                about: { paragraphs: [], image: null },
+                research: []
+            }
+        };
+
+        let SITE_CONFIG = { ...DEFAULTS.config };
+        let SITE_CONTENT = { ...DEFAULTS.content };
+
+        async function loadSiteData() {
+            try {
+                const [cfgRes, cntRes] = await Promise.all([
+                    fetch('config.json'),
+                    fetch('content.json')
+                ]);
+                if (cfgRes.ok) SITE_CONFIG = { ...DEFAULTS.config, ...await cfgRes.json() };
+                if (cntRes.ok) SITE_CONTENT = { ...DEFAULTS.content, ...await cntRes.json() };
+            } catch (e) {
+                // file:// or network error — silently use defaults
+            }
+            applyConfig();
+            renderAbout();
+            renderResearch();
+            initBackground(SITE_CONFIG.background || 'bg-bioluminescence');
+            if (SITE_CONFIG.showPublicationStats) loadPublicationStats();
+        }
+
+        function applyConfig() {
+            document.body.classList.remove('theme-dark', 'theme-ocean');
+            document.body.classList.add(SITE_CONFIG.theme || 'theme-ocean');
+
+            document.querySelectorAll('.content-card').forEach(card => {
+                card.classList.remove('glass-css', 'glass-svg');
+                card.classList.add(SITE_CONFIG.glassEffect || 'glass-css');
+            });
+
+            document.documentElement.style.setProperty('--card-opacity', SITE_CONFIG.cardOpacity ?? 0.12);
+        }
+
+        function renderAbout() {
+            const about = SITE_CONTENT.about;
+            if (!about || !about.paragraphs || about.paragraphs.length === 0) return;
+            const textContainer = document.querySelector('.about-text');
+            if (!textContainer) return;
+            textContainer.innerHTML = about.paragraphs.map(p => `<p>${p}</p>`).join('');
+        }
+
+        function renderResearch() {
+            const sections = SITE_CONTENT.research;
+            const container = document.getElementById('research');
+            if (!container) return;
+            container.innerHTML = '';
+
+            if (!sections || sections.length === 0) {
+                container.innerHTML = `
+                    <div class="content-card ${SITE_CONFIG.glassEffect || 'glass-css'}" style="padding:2.5rem;text-align:center;">
+                        <h2 style="color:var(--accent);margin-bottom:1rem;">Research</h2>
+                        <p style="opacity:0.7;">Research sections coming soon — edit <code>content.json</code> to populate this page.</p>
+                    </div>`;
+                return;
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'research-sections';
+
+            sections.forEach((section, index) => {
+                const card = document.createElement('div');
+                card.className = `research-section content-card ${SITE_CONFIG.glassEffect || 'glass-css'}`;
+
+                const hasImage = section.image && section.image.trim() !== '';
+                const sideClass = index % 2 === 0 ? 'image-left' : 'image-right';
+
+                if (hasImage) {
+                    card.innerHTML = `
+                        <div class="section-inner ${sideClass}">
+                            <figure class="section-figure">
+                                <img src="img/${section.image}" alt="${section.imageAlt || ''}" loading="lazy">
+                                <figcaption>
+                                    ${section.imageCaption ? `<span class="fig-caption">${section.imageCaption}</span>` : ''}
+                                    ${section.imageCredits ? `<span class="fig-credits">${section.imageCredits}</span>` : ''}
+                                </figcaption>
+                            </figure>
+                            <div class="section-text">
+                                <h2>${section.title}</h2>
+                                ${(section.body || []).map(p => `<p>${p}</p>`).join('')}
+                            </div>
+                        </div>`;
+                } else {
+                    card.innerHTML = `
+                        <div class="section-text section-text--full">
+                            <h2>${section.title}</h2>
+                            ${(section.body || []).map(p => `<p>${p}</p>`).join('')}
+                        </div>`;
+                }
+
+                wrapper.appendChild(card);
+            });
+
+            container.appendChild(wrapper);
+        }
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', loadSiteData);
+        } else {
+            loadSiteData();
+        }
+
+        // ── Publication stats (optional) ─────────────────────────────
+        function loadPublicationStats() {
+            const script = document.createElement('script');
+            script.src = 'https://cdn.jsdelivr.net/npm/chart.js@4/dist/chart.umd.min.js';
+            script.onload = fetchAndRenderStats;
+            script.onerror = () => console.warn('Chart.js failed to load');
+            document.head.appendChild(script);
+        }
+
+        async function fetchAndRenderStats() {
+            const container = document.getElementById('pub-stats-container');
+            if (!container) return;
+            try {
+                const isLive = window.location.hostname !== 'localhost' &&
+                               !window.location.hostname.includes('127.0.0.1') &&
+                               window.location.protocol !== 'file:';
+
+                let publications = [];
+                if (isLive) {
+                    const res = await fetch('/.netlify/functions/fetch-publications?page=1&pageSize=500');
+                    if (!res.ok) throw new Error('fetch failed');
+                    const data = await res.json();
+                    publications = data.publications || [];
+                } else {
+                    publications = generateMockPubData();
+                }
+
+                if (publications.length === 0) return;
+
+                const pubsByYear = {}, citsByYear = {};
+                publications.forEach(pub => {
+                    const y = parseInt(pub.year);
+                    if (!y || isNaN(y)) return;
+                    pubsByYear[y] = (pubsByYear[y] || 0) + 1;
+                    citsByYear[y] = (citsByYear[y] || 0) + (pub.citations || 0);
+                });
+
+                const years = Object.keys(pubsByYear).map(Number).sort((a, b) => a - b);
+                if (years.length === 0) return;
+
+                const chartDefaults = {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: { display: false },
+                        tooltip: { backgroundColor: 'rgba(0,0,0,0.8)', titleColor: '#20c997', bodyColor: '#fff' }
+                    },
+                    scales: {
+                        x: { ticks: { color: 'rgba(255,255,255,0.7)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } },
+                        y: { ticks: { color: 'rgba(255,255,255,0.7)', font: { size: 11 } }, grid: { color: 'rgba(255,255,255,0.05)' } }
+                    }
+                };
+
+                const ctxPubs = document.getElementById('chart-pubs-year');
+                if (ctxPubs) {
+                    new Chart(ctxPubs, {
+                        type: 'bar',
+                        data: { labels: years, datasets: [{ label: 'Publications', data: years.map(y => pubsByYear[y] || 0), backgroundColor: 'rgba(32,201,151,0.6)', borderColor: 'rgba(32,201,151,0.9)', borderWidth: 1, borderRadius: 4 }] },
+                        options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, title: { display: true, text: 'Publications per Year', color: 'rgba(255,255,255,0.8)', font: { size: 13 } } } }
+                    });
+                }
+
+                const ctxCits = document.getElementById('chart-citations-year');
+                if (ctxCits) {
+                    new Chart(ctxCits, {
+                        type: 'line',
+                        data: { labels: years, datasets: [{ label: 'Citations', data: years.map(y => citsByYear[y] || 0), borderColor: 'rgba(32,201,151,0.9)', backgroundColor: 'rgba(32,201,151,0.1)', pointBackgroundColor: '#20c997', pointRadius: 4, tension: 0.3, fill: true }] },
+                        options: { ...chartDefaults, plugins: { ...chartDefaults.plugins, title: { display: true, text: 'Citations per Year', color: 'rgba(255,255,255,0.8)', font: { size: 13 } } } }
+                    });
+                }
+
+                container.style.display = 'block';
+            } catch (err) {
+                console.warn('Publication stats unavailable:', err.message);
+            }
+        }
+
+        function generateMockPubData() {
+            const mock = [];
+            const cur = new Date().getFullYear();
+            for (let y = 2010; y <= cur; y++) {
+                const count = Math.floor(Math.random() * 4) + 1;
+                for (let i = 0; i < count; i++) mock.push({ year: y, citations: Math.floor(Math.random() * 25) });
+            }
+            return mock;
+        }
+
+        // ══════════════════════════════════════════════════════════════
+        //  MARINE BIOLOGY BACKGROUNDS — 3 variants
+        // ══════════════════════════════════════════════════════════════
+        function initBackground(variant) {
+            const canvas = document.getElementById('marine-bg');
+            const ctx = canvas.getContext('2d');
+
+            function resize() {
+                canvas.width  = window.innerWidth;
+                canvas.height = window.innerHeight;
+            }
+            resize();
+            window.addEventListener('resize', () => { resize(); });
+
+            if (variant === 'bg-currents')       initCurrents(canvas, ctx);
+            else if (variant === 'bg-kelp')       initKelp(canvas, ctx);
+            else                                   initBioluminescence(canvas, ctx); // default
+        }
+
+        // ── bg-bioluminescence ────────────────────────────────────────
+        // 80 glowing particles drift upward through deep dark water,
+        // each pulsing softly in shades of cyan, teal and pale-green.
+        function initBioluminescence(canvas, ctx) {
+            const NUM = 80;
+            const particles = [];
+
+            function mkParticle() {
+                const hue = 150 + Math.random() * 60; // 150 = green, 210 = cyan
+                return {
+                    x: Math.random() * canvas.width,
+                    y: canvas.height + Math.random() * canvas.height,
+                    vx: (Math.random() - 0.5) * 0.4,
+                    vy: -(0.3 + Math.random() * 0.7),
+                    r: 2 + Math.random() * 4,
+                    hue,
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.02 + Math.random() * 0.03
+                };
+            }
+
+            for (let i = 0; i < NUM; i++) {
+                const p = mkParticle();
+                p.y = Math.random() * canvas.height; // scatter initial positions
+                particles.push(p);
+            }
+
+            function loop() {
+                ctx.fillStyle = 'rgba(1, 10, 18, 0.18)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const t = performance.now() * 0.001;
+
+                particles.forEach(p => {
+                    p.phase += p.speed;
+                    const glow = 0.4 + 0.4 * Math.sin(p.phase);
+                    const r = p.r * (0.8 + 0.4 * Math.sin(p.phase * 1.3));
+
+                    // Horizontal drift with gentle wave
+                    p.x += p.vx + Math.sin(t * 0.4 + p.phase) * 0.3;
+                    p.y += p.vy;
+
+                    if (p.y < -20) {
+                        Object.assign(p, mkParticle());
+                        p.y = canvas.height + 10;
+                    }
+
+                    const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, r * 5);
+                    grad.addColorStop(0,   `hsla(${p.hue},100%,70%,${glow})`);
+                    grad.addColorStop(0.4, `hsla(${p.hue},100%,55%,${glow * 0.3})`);
+                    grad.addColorStop(1,   `hsla(${p.hue},100%,40%,0)`);
+
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, r * 5, 0, Math.PI * 2);
+                    ctx.fillStyle = grad;
+                    ctx.fill();
+
+                    // Bright core
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, r * 0.5, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${p.hue},100%,90%,${glow * 0.9})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(loop);
+            }
+
+            ctx.fillStyle = '#010a12';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+            loop();
+        }
+
+        // ── bg-currents ───────────────────────────────────────────────
+        // Particles follow a sine-wave vector field, creating the visual
+        // of ocean currents — layered blue-green streams moving across
+        // a deep-gradient ocean.
+        function initCurrents(canvas, ctx) {
+            const NUM = 300;
+            const particles = [];
+
+            function mkParticle() {
+                return {
+                    x: Math.random() * canvas.width,
+                    y: Math.random() * canvas.height,
+                    vx: 0, vy: 0,
+                    life: 0,
+                    maxLife: 80 + Math.random() * 120,
+                    hue: 185 + Math.random() * 30,
+                    speed: 0.8 + Math.random() * 1.2
+                };
+            }
+
+            for (let i = 0; i < NUM; i++) particles.push(mkParticle());
+
+            function field(x, y, t) {
+                // Two overlapping sinusoidal flows give a twisting current look
+                const angle = Math.sin(y * 0.006 + t * 0.4) * Math.PI
+                            + Math.cos(x * 0.004 + t * 0.25) * 0.8;
+                return { vx: Math.cos(angle), vy: Math.sin(angle) * 0.5 };
+            }
+
+            // Draw ocean gradient once
+            const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+            grad.addColorStop(0,   '#020c18');
+            grad.addColorStop(0.5, '#021a2c');
+            grad.addColorStop(1,   '#010d16');
+            ctx.fillStyle = grad;
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            let t = 0;
+
+            function loop() {
+                ctx.fillStyle = 'rgba(1, 10, 20, 0.12)';
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                t += 0.005;
+
+                particles.forEach(p => {
+                    const { vx, vy } = field(p.x, p.y, t);
+                    p.vx = vx * p.speed;
+                    p.vy = vy * p.speed;
+                    p.x += p.vx;
+                    p.y += p.vy;
+                    p.life++;
+
+                    if (p.life > p.maxLife || p.x < 0 || p.x > canvas.width || p.y < 0 || p.y > canvas.height) {
+                        Object.assign(p, mkParticle());
+                    }
+
+                    const alpha = Math.sin(p.life / p.maxLife * Math.PI) * 0.6;
+                    ctx.beginPath();
+                    ctx.arc(p.x, p.y, 1.2, 0, Math.PI * 2);
+                    ctx.fillStyle = `hsla(${p.hue},80%,65%,${alpha})`;
+                    ctx.fill();
+                });
+
+                requestAnimationFrame(loop);
+            }
+
+            loop();
+        }
+
+        // ── bg-kelp ───────────────────────────────────────────────────
+        // Tall kelp strands sway via Bezier curves animated over time.
+        // Light-ray shafts filter down from the surface above.
+        function initKelp(canvas, ctx) {
+            const NUM_STRANDS = 18;
+            const strands = [];
+
+            for (let i = 0; i < NUM_STRANDS; i++) {
+                strands.push({
+                    x: (i / NUM_STRANDS) * canvas.width * 1.1 - canvas.width * 0.05 + (Math.random() - 0.5) * 80,
+                    height: canvas.height * (0.5 + Math.random() * 0.45),
+                    segments: 5 + Math.floor(Math.random() * 4),
+                    phase: Math.random() * Math.PI * 2,
+                    speed: 0.4 + Math.random() * 0.6,
+                    amplitude: 25 + Math.random() * 40,
+                    hue: 130 + Math.random() * 40,
+                    width: 3 + Math.random() * 5
+                });
+            }
+
+            // Light ray sources (x positions at top)
+            const rays = Array.from({ length: 6 }, () => ({
+                x: Math.random() * canvas.width,
+                spread: 60 + Math.random() * 100,
+                alpha: 0.03 + Math.random() * 0.05
+            }));
+
+            function loop() {
+                // Ocean gradient background
+                const bg = ctx.createLinearGradient(0, 0, 0, canvas.height);
+                bg.addColorStop(0,   '#05281e');
+                bg.addColorStop(0.3, '#031a12');
+                bg.addColorStop(1,   '#010d08');
+                ctx.fillStyle = bg;
+                ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+                const t = performance.now() * 0.001;
+
+                // Draw light shafts
+                rays.forEach(ray => {
+                    const x1 = ray.x - ray.spread * 0.5;
+                    const x2 = ray.x + ray.spread * 0.5;
+                    const shimmer = ray.alpha * (0.7 + 0.3 * Math.sin(t * 0.7 + ray.x * 0.01));
+
+                    const rayGrad = ctx.createLinearGradient(0, 0, 0, canvas.height * 0.85);
+                    rayGrad.addColorStop(0,   `rgba(100,220,180,${shimmer})`);
+                    rayGrad.addColorStop(0.6, `rgba(50,180,130,${shimmer * 0.3})`);
+                    rayGrad.addColorStop(1,   'rgba(0,0,0,0)');
+
+                    ctx.beginPath();
+                    ctx.moveTo(ray.x, 0);
+                    ctx.lineTo(x2, canvas.height * 0.85);
+                    ctx.lineTo(x1, canvas.height * 0.85);
+                    ctx.closePath();
+                    ctx.fillStyle = rayGrad;
+                    ctx.fill();
+                });
+
+                // Draw kelp strands
+                strands.forEach(s => {
+                    const baseX = s.x;
+                    const baseY = canvas.height;
+                    const segH = s.height / s.segments;
+
+                    ctx.beginPath();
+                    ctx.moveTo(baseX, baseY);
+
+                    for (let seg = 0; seg < s.segments; seg++) {
+                        const progress = (seg + 1) / s.segments;
+                        const sway = Math.sin(t * s.speed + s.phase + seg * 0.7) * s.amplitude * progress;
+                        const sway2 = Math.sin(t * s.speed * 1.3 + s.phase * 1.5 + seg) * s.amplitude * 0.5 * progress;
+                        const cy = baseY - segH * (seg + 0.5);
+                        const ty = baseY - segH * (seg + 1);
+                        ctx.bezierCurveTo(
+                            baseX + sway * 0.5,  cy,
+                            baseX + sway2 * 0.8, cy,
+                            baseX + sway,        ty
+                        );
+                    }
+
+                    const kelpGrad = ctx.createLinearGradient(baseX, baseY, baseX, baseY - s.height);
+                    kelpGrad.addColorStop(0,   `hsla(${s.hue},70%,25%,0.9)`);
+                    kelpGrad.addColorStop(0.6, `hsla(${s.hue},75%,35%,0.7)`);
+                    kelpGrad.addColorStop(1,   `hsla(${s.hue},80%,50%,0.3)`);
+
+                    ctx.strokeStyle = kelpGrad;
+                    ctx.lineWidth = s.width;
+                    ctx.lineCap = 'round';
+                    ctx.stroke();
+                });
+
+                requestAnimationFrame(loop);
+            }
+
+            loop();
+        }
+
+        // ── Tab switching ─────────────────────────────────────────────
+        const tabs = document.querySelectorAll('.tab');
+        const tabContents = document.querySelectorAll('.tab-content');
+
+        tabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                const target = tab.getAttribute('data-tab');
+                tabs.forEach(t => t.classList.remove('active'));
+                tabContents.forEach(c => c.classList.remove('active'));
+                tab.classList.add('active');
+                document.getElementById(target).classList.add('active');
+            });
+        });
+
+        // ── Publications ──────────────────────────────────────────────
+        let currentPage = 1;
+        const pageSize = 12;
+
+        async function fetchPublications(page = 1) {
+            try {
+                const isLive = window.location.hostname.includes('netlify.app') ||
+                               window.location.hostname.includes('netlify.com') ||
+                               (window.location.hostname !== 'localhost' && window.location.protocol !== 'file:');
+
+                const apiUrl = isLive
+                    ? `/.netlify/functions/fetch-publications?page=${page}&pageSize=${pageSize}`
+                    : null;
+
+                if (apiUrl) {
+                    document.getElementById('publications-loading').style.display = 'block';
+                    document.getElementById('publications-container').style.display = 'none';
+
+                    const response = await fetch(apiUrl);
+                    if (!response.ok) throw new Error(`API error: ${response.status}`);
+                    const data = await response.json();
+
+                    if (data.success) {
+                        currentPage = page;
+                        document.getElementById('pub-count').textContent = data.stats.totalPublications;
+                        if (page === 1) fetchAllStats();
+                        displayPublications(data.publications);
+                        if (data.pagination) displayPagination(data.pagination);
+                    } else {
+                        throw new Error(data.error || 'Failed to fetch publications');
+                    }
+                } else {
+                    // Local dev — show mock placeholder data
+                    setTimeout(() => {
+                        displayPublications([
+                            {
+                                title: 'Placeholder — deploy to Netlify for live publications',
+                                authors: ['Mardones, M. L.'],
+                                journal: 'Example Journal',
+                                year: '2024',
+                                bibcode: '2024XXXXX',
+                                citations: 0,
+                                abstract: 'This is a placeholder record shown only in local development mode.'
+                            }
+                        ]);
+                        displayPagination({ currentPage: 1, totalPages: 1, totalResults: 1, hasNextPage: false, hasPreviousPage: false, pageSize: 12 });
+                    }, 800);
+                }
+            } catch (error) {
+                console.error('Error fetching publications:', error);
+                showError();
+            }
+        }
+
+        async function fetchAllStats() {
+            try {
+                const response = await fetch(`/.netlify/functions/fetch-publications?page=1&pageSize=1000`);
+                if (!response.ok) return;
+                const data = await response.json();
+                if (data.success) {
+                    const allCitations = data.publications.map(p => p.citations || 0);
+                    const totalCitations = allCitations.reduce((s, c) => s + c, 0);
+                    const hIndex = calculateHIndex(allCitations);
+                    document.getElementById('citation-count').textContent = totalCitations;
+                    document.getElementById('h-index').textContent = hIndex;
+                }
+            } catch (e) {
+                console.error('Stats error:', e);
+            }
+        }
+
+        function calculateHIndex(citations) {
+            if (!citations.length) return 0;
+            const sorted = [...citations].sort((a, b) => b - a);
+            let h = 0;
+            for (let i = 0; i < sorted.length; i++) {
+                if (sorted[i] >= i + 1) h = i + 1; else break;
+            }
+            return h;
+        }
+
+        function displayPublications(publications) {
+            const container = document.getElementById('publications-container');
+            const loading   = document.getElementById('publications-loading');
+            loading.style.display = 'none';
+            container.innerHTML = '';
+
+            publications.forEach(pub => {
+                const el = document.createElement('article');
+                el.className = 'article-card';
+
+                let authorStr = (pub.authors || []).slice(0, 5).join(', ');
+                if ((pub.authors || []).length > 5) authorStr += ', et al.';
+
+                const doiLink = pub.doi
+                    ? `<br><a href="https://doi.org/${pub.doi}" class="article-link" target="_blank" style="font-size:0.85rem;">DOI: ${pub.doi}</a>`
+                    : '';
+
+                const scixLink = pub.bibcode
+                    ? `https://ui.scixplorer.org/abs/${pub.bibcode}`
+                    : `https://scixplorer.org/search?q=author%3A%22Mardones%22&sort=date+desc`;
+
+                el.innerHTML = `
+                    <h3>${pub.title}</h3>
+                    <p style="color:rgba(255,255,255,0.8);font-size:0.9rem;">${authorStr}</p>
+                    <p><strong>Published in:</strong> ${pub.journal}, ${pub.year}</p>
+                    <p style="color:rgba(255,255,255,0.7);font-size:0.9rem;">Citations: ${pub.citations || 0}</p>
+                    ${pub.abstract ? `<p style="color:rgba(255,255,255,0.6);font-size:0.85rem;margin-top:0.5rem;">${pub.abstract.substring(0, 200)}…</p>` : ''}
+                    <a href="${scixLink}" class="article-link" target="_blank">View on SciXplorer →</a>
+                    ${doiLink}`;
+
+                container.appendChild(el);
+            });
+
+            container.style.display = 'grid';
+        }
+
+        function displayPagination(pagination) {
+            const ctrl = document.getElementById('pagination-controls');
+            if (!pagination || !pagination.currentPage || !pagination.totalPages) {
+                ctrl.innerHTML = '';
+                return;
+            }
+            ctrl.innerHTML = '';
+
+            const info = document.createElement('p');
+            info.className = 'pagination-info';
+            info.textContent = `Page ${pagination.currentPage} of ${pagination.totalPages} (${pagination.totalResults} publications)`;
+            ctrl.appendChild(info);
+
+            const btns = document.createElement('div');
+            btns.className = 'pagination-buttons';
+
+            if (pagination.hasPreviousPage) btns.appendChild(mkPageBtn('← Previous', pagination.currentPage - 1));
+
+            const start = Math.max(1, pagination.currentPage - 2);
+            const end   = Math.min(pagination.totalPages, pagination.currentPage + 2);
+
+            if (start > 1) {
+                btns.appendChild(mkPageBtn('1', 1));
+                if (start > 2) { const e = document.createElement('span'); e.className = 'page-ellipsis'; e.textContent = '…'; btns.appendChild(e); }
+            }
+
+            for (let i = start; i <= end; i++) btns.appendChild(mkPageBtn(String(i), i, i === pagination.currentPage));
+
+            if (end < pagination.totalPages) {
+                if (end < pagination.totalPages - 1) { const e = document.createElement('span'); e.className = 'page-ellipsis'; e.textContent = '…'; btns.appendChild(e); }
+                btns.appendChild(mkPageBtn(String(pagination.totalPages), pagination.totalPages));
+            }
+
+            if (pagination.hasNextPage) btns.appendChild(mkPageBtn('Next →', pagination.currentPage + 1));
+
+            ctrl.appendChild(btns);
+        }
+
+        function mkPageBtn(label, page, isActive = false) {
+            const b = document.createElement('button');
+            b.textContent = label;
+            b.className = 'page-btn' + (isActive ? ' active' : '');
+            if (!isActive) b.onclick = () => { fetchPublications(page); document.getElementById('publications').scrollIntoView({ behavior: 'smooth', block: 'start' }); };
+            return b;
+        }
+
+        function showError() {
+            document.getElementById('publications-loading').innerHTML = `
+                <div style="color:#ff6b6b;">Unable to load publications automatically</div>
+                <div style="opacity:0.7;margin-top:0.5rem;">Please visit SciXplorer directly</div>
+                <div style="margin-top:1rem;">
+                    <a href="https://scixplorer.org/search?d=biophysical&q=author%3A%22Mardones%22&sort=date+desc"
+                       class="btn" target="_blank" style="display:inline-block;text-decoration:none;">View on SciXplorer</a>
+                </div>`;
+        }
+
+        // Lazy-load publications only when the tab is first opened
+        let publicationsLoaded = false;
+        document.querySelector('[data-tab="publications"]').addEventListener('click', function () {
+            if (!publicationsLoaded) { fetchPublications(1); publicationsLoaded = true; }
+        });
+
+        // ── Contact form ──────────────────────────────────────────────
+        const contactForm = document.getElementById('contactForm');
+        if (contactForm) {
+            contactForm.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                const formError   = document.getElementById('form-error');
+                const formSuccess = document.getElementById('form-success');
+                formError.style.display = 'none';
+                const data = new FormData(contactForm);
+                try {
+                    const res = await fetch('/', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+                        body: new URLSearchParams(data).toString()
+                    });
+                    if (res.ok) {
+                        contactForm.style.display = 'none';
+                        formSuccess.style.display = 'block';
+                    } else {
+                        formError.style.display = 'block';
+                    }
+                } catch (err) {
+                    formError.style.display = 'block';
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,11 @@
+# Files excluded from Netlify publish
+# Keeps the production deploy clean
+
+# Local dev / test files
+test_*.js
+test_*.html
+logs/
+setup.sh
+
+# Planning artifacts
+.planning/
